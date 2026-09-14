@@ -1,6 +1,26 @@
 # ai_skill
 
-唐超 (Tangchao) 的 Claude Code 自定义 Skill 集合。
+唐超 (Tangchao) 的 Codex / Claude Code 自定义 Skill 集合。
+
+## tc-cpp-workflow（唐超C++开发流程）
+
+C++ 开发按以下顺序推进：
+
+1. 生成 Markdown 需求文档，等待用户确认。
+2. 根据需求生成详细方案文档，必要时比较多个方案，等待用户确定方案。
+3. 生成并展示改动前后的 UML 对比，说明具体变化。
+4. 修改代码并完成代码审查和相关验证。
+
+任务设计文档统一保存在用户打开的项目顶层 `tycho_local_document/<任务目录>/`，只留本地，不提交到版本库。
+
+### 安装到 Codex 项目
+
+```bash
+mkdir -p <你的项目>/.agents/skills
+cp -r tc-cpp-workflow <你的项目>/.agents/skills/
+```
+
+在目标项目中使用 `$tc-cpp-workflow`，或在匹配的 C++ 开发任务中自动选用。技能入口见 [SKILL.md](tc-cpp-workflow/SKILL.md)。
 
 ## tc-cpp-style
 
