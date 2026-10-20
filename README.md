@@ -11,7 +11,7 @@ C++ 开发按以下顺序推进：
 3. 生成并展示改动前后的 UML 对比，说明具体变化。
 4. 修改代码并完成代码审查和相关验证。
 
-任务设计文档统一保存在用户打开的项目顶层 `tycho_local_document/<任务目录>/`，只留本地，不提交到版本库。
+任务设计文档统一保存在用户打开的项目顶层 `tycho_local_documents/<任务目录>/`，只留本地，不提交到版本库。
 
 ### 安装到 Codex 项目
 
@@ -25,6 +25,8 @@ cp -r tc-cpp-workflow <你的项目>/.agents/skills/
 ## tc-cpp-style
 
 个人 C++ 编码风格 Skill，主要用于 ROS 2 / rclcpp 开发。核心理念：**名字按 ROS 2 写，缩进按个人风格写。**
+
+适用范围：只用于自己从 0 到 1 新开发、负责维护的功能或模块；修改已有模块时沿用原有风格，已有模块转为自己单独负责时，确认后才整体改风格。
 
 - **命名规则 → ROS 2 官方约定**：类/类型 `CamelCase`、函数/变量 `snake_case`、成员变量末尾下划线 (`timer_`)、模板参数 `XxxT` (`MessageT`)、`enum class` 成员 `CamelCase`、宏 `ALL_CAPS`。
 - **缩进/排版 → 个人风格**：4 空格缩进、Allman 花括号（左括号独占一行）、访问修饰符在类内缩进、构造函数初始化列表与签名同一行、指针/引用的 `*`/`&` 贴变量名 (`int *ptr`、`int &value`)、`int main (int argc, char *argv[])`。
