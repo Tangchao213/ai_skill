@@ -55,7 +55,20 @@ description: 唐超 (tc) 的 C++ 编码风格，只适用于唐超从 0 到 1 �
 
 ## 1. 语言与文件基础
 
-- **C++17**。优先使用 `auto`、智能指针 (`std::make_shared`)、`std::bind`/lambda
+- **自研 SDK（Software Development Kit，软件开发工具包）现阶段统一使用 C++11。**
+  除非唐超明确调整，公共头文件、实现、示例和自研测试代码都按 C++11 编写。
+  优先选用直观、易读的写法，不使用 C++14 或 C++17 才引入的特性，如
+  `std::make_unique`、`std::optional`、`std::string_view`、结构化绑定和 `[[nodiscard]]`。
+  验证兼容性时显式使用 C++11 编译库和调用示例，避免编译器默认的更高标准掩盖问题。
+  如果依赖要求更高的标准，说明冲突并提供兼容方案，不自动提高 SDK 的编译标准。
+- **其他模块**遵循用户指定的标准和已有目标的构建要求。新模块没有兼容性约束时
+  默认 C++17。工具链或调用方要求兼容 C++11 时选 C++11。
+  若要求同时兼容两个标准，分别用 C++11 和 C++17 编译验证。
+- **CUDA（Compute Unified Device Architecture，统一计算设备架构）。** [`nvcc` 默认跟随宿主编译器](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html#supported-c-dialects)。
+  同时核对编译器和所用库的最低标准。例如 [CUDA 核心计算库 3.0](https://github.com/NVIDIA/cccl/releases/tag/v3.0.0)
+  中的 Thrust 和 libcu++ 要求至少 C++17。用 CMake 构建混合目标时，分别明确
+  `CXX_STANDARD` 和 `CUDA_STANDARD`，并启用对应的 `*_STANDARD_REQUIRED` 防止静默降级。
+- 优先使用 `auto`、智能指针 (`std::make_shared`)、`std::bind`/lambda
   作回调、范围 `for`、`nullptr`。
 - **文件名**：`snake_case`（下划线小写）。源文件 `.cpp`，头文件 `.hpp`。
 - **许可证头 (license header)**：不使用——tc 的学习代码不写许可证头，不要添加。
@@ -202,10 +215,10 @@ void TopicSubscribe01::command_callback(const std_msgs::msg::String::SharedPtr m
 `main` 的写法）。
 
 ```cpp
+#include <chrono>
+
 #include "rclcpp/rclcpp.hpp"
 #include "std_msgs/msg/string.hpp"
-
-using namespace std::chrono_literals;
 
 class TopicPublisher01 : public rclcpp::Node
 {
@@ -218,7 +231,7 @@ class TopicPublisher01 : public rclcpp::Node
             publisher_ = this->create_publisher<std_msgs::msg::String>("chatter", 10);
 
             timer_ = this->create_wall_timer(
-                500ms, std::bind(&TopicPublisher01::timer_callback, this));
+                std::chrono::milliseconds(500), std::bind(&TopicPublisher01::timer_callback, this));
         }
 
         ~TopicPublisher01() = default;

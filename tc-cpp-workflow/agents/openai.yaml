@@ -1,4 +1,4 @@
 interface:
-  display_name: "唐超C++开发流程"
-  short_description: "先确认需求与详细方案，展示前后 UML，再实现并检查 C++ 代码"
-  default_prompt: "请使用 $tc-cpp-workflow 处理这个 C++ 开发任务，先生成需求文档并等待我确认。"
+  display_name: "唐超 C/C++ 开发流程"
+  short_description: "先确认需求与详细方案，展示前后 UML 与修改后目录树，再实现并检查 C/C++ 代码"
+  default_prompt: "请使用 $tc-cpp-workflow 处理这个 C/C++ 开发任务，先生成需求文档并等待我确认。"
